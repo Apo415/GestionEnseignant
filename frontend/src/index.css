@@ -1,0 +1,200 @@
+/* frontend/src/index.css */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap');
+
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+/* ─────────────────────────────────────────────────────────────────────────────
+   VARIABLES CSS GLOBALES
+───────────────────────────────────────────────────────────────────────────── */
+:root {
+  --color-primary:       #1e63a8;
+  --color-primary-dark:  #154a7e;
+  --color-primary-light: #e8f1fb;
+  --color-primary-mid:   #2d7ac7;
+
+  --color-accent:        #ff6a2b;
+  --color-success:       #27ae60;
+  --color-danger:        #e74c3c;
+  --color-warning:       #f59e0b;
+
+  --color-text:          #1e293b;
+  --color-muted:         #64748b;
+  --color-border:        #e2e8f0;
+  --color-bg:            #f8fafc;
+
+  --radius-card:         14px;
+  --shadow-card:         0 2px 6px rgba(15,23,42,.06), 0 8px 24px rgba(15,23,42,.04);
+  --shadow-dropdown:     0 4px 24px rgba(0,0,0,.12);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   BASE
+───────────────────────────────────────────────────────────────────────────── */
+* {
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: 'DM Sans', system-ui, sans-serif;
+  color: var(--color-text);
+  background: var(--color-bg);
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   SCROLLBAR PERSONNALISÉE
+───────────────────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   COMPOSANTS RÉUTILISABLES (Tailwind @layer components)
+───────────────────────────────────────────────────────────────────────────── */
+@layer components {
+
+  /* Carte générique */
+  .card {
+    @apply bg-white rounded-2xl border border-slate-100 shadow-sm;
+  }
+
+  /* Boutons */
+  .btn {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold
+           transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed
+           focus:outline-none focus:ring-2 focus:ring-offset-1;
+  }
+  .btn-primary {
+    @apply btn text-white focus:ring-blue-400;
+    background: var(--color-primary);
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: var(--color-primary-dark);
+  }
+  .btn-secondary {
+    @apply btn bg-slate-100 text-slate-700 hover:bg-slate-200 focus:ring-slate-300 border border-slate-200;
+  }
+  .btn-danger {
+    @apply btn bg-red-50 text-red-600 hover:bg-red-100 focus:ring-red-300;
+  }
+  .btn-ghost {
+    @apply btn bg-transparent text-slate-600 hover:bg-slate-100 focus:ring-slate-200;
+  }
+  .btn-sm {
+    @apply px-3 py-1.5 text-xs;
+  }
+  .btn-lg {
+    @apply px-6 py-3 text-base;
+  }
+
+  /* Champs de formulaire */
+  .input {
+    @apply w-full px-3 py-2 text-sm rounded-xl border border-slate-200 bg-white
+           text-slate-800 placeholder-slate-400
+           focus:outline-none focus:ring-2 focus:border-transparent
+           transition-all duration-150;
+    --tw-ring-color: var(--color-primary);
+  }
+  .input:focus { border-color: var(--color-primary); }
+  .input-error {
+    @apply border-red-300 focus:ring-red-300;
+  }
+
+  .label {
+    @apply block text-xs font-semibold text-slate-600 mb-1 uppercase tracking-wide;
+  }
+
+  /* Badges de statut */
+  .badge {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-semibold;
+  }
+  .badge-blue    { @apply badge bg-blue-50 text-blue-700; }
+  .badge-green   { @apply badge bg-emerald-50 text-emerald-700; }
+  .badge-red     { @apply badge bg-red-50 text-red-700; }
+  .badge-amber   { @apply badge bg-amber-50 text-amber-700; }
+  .badge-slate   { @apply badge bg-slate-100 text-slate-600; }
+
+  /* Table */
+  .table-wrapper {
+    @apply w-full overflow-x-auto rounded-xl border border-slate-100;
+  }
+  .table {
+    @apply w-full text-sm text-left;
+  }
+  .table thead tr {
+    @apply bg-slate-50 border-b border-slate-100;
+  }
+  .table th {
+    @apply px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wide whitespace-nowrap;
+  }
+  .table td {
+    @apply px-4 py-3 text-slate-700 border-b border-slate-50;
+  }
+  .table tbody tr:last-child td { @apply border-0; }
+  .table tbody tr { @apply hover:bg-slate-50 transition-colors; }
+
+  /* KPI card */
+  .kpi-card {
+    @apply card p-5 flex flex-col gap-1;
+  }
+  .kpi-value {
+    @apply text-2xl font-bold text-slate-800;
+  }
+  .kpi-label {
+    @apply text-xs font-medium text-slate-500 uppercase tracking-wide;
+  }
+
+  /* Section title */
+  .section-title {
+    @apply text-base font-bold text-slate-800;
+  }
+  .section-sub {
+    @apply text-xs text-slate-400 mt-0.5;
+  }
+
+  /* Alert */
+  .alert { @apply flex items-start gap-3 p-4 rounded-xl text-sm; }
+  .alert-error   { @apply alert bg-red-50 text-red-800 border border-red-100; }
+  .alert-success { @apply alert bg-emerald-50 text-emerald-800 border border-emerald-100; }
+  .alert-warning { @apply alert bg-amber-50 text-amber-800 border border-amber-100; }
+  .alert-info    { @apply alert bg-blue-50 text-blue-800 border border-blue-100; }
+
+  /* Spinner inline */
+  .spinner {
+    @apply inline-block w-4 h-4 rounded-full border-2 border-current border-t-transparent animate-spin;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   ANIMATIONS
+───────────────────────────────────────────────────────────────────────────── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-12px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.animate-fade-in    { animation: fadeIn 0.25s ease-out both; }
+.animate-slide-left { animation: slideInLeft 0.2s ease-out both; }
+
+/* Délais d'animation pour les éléments en stagger */
+.delay-100 { animation-delay: 100ms; }
+.delay-150 { animation-delay: 150ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
